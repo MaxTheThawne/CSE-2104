@@ -1,0 +1,70 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> V[50];
+bool visited[50];
+
+void bfs(int startNode)
+{
+    queue<int> q;
+
+    q.push(startNode);
+    visited[startNode] = true;
+
+    cout << "BFS Traversal: ";
+
+    while (!q.empty())
+    {
+        int current = q.front();
+        q.pop();
+
+        cout << current << " ";
+
+        for (int i = 0; i < V[current].size(); i++)
+        {
+            int neighbor = V[current][i];
+            if (!visited[neighbor])
+            {
+                q.push(neighbor);
+                visited[neighbor] = true;
+            }
+        }
+    }
+    cout << endl;
+}
+
+int main()
+{
+    int n, e;
+    cout << "Enter number of nodes and edges: ";
+    cin >> n >> e;
+
+    cout << "Enter the edges (NodeA NodeB): \n";
+    for (int i = 0; i < e; i++)
+    {
+        int nodeA, nodeB;
+        cin >> nodeA >> nodeB;
+        V[nodeA].push_back(nodeB);
+        V[nodeB].push_back(nodeA);
+    }
+
+    int startNode;
+    cout << "Enter the starting node for BFS: ";
+    cin >> startNode;
+
+    bfs(startNode);
+
+    return 0;
+}
+
+/*
+Enter number of nodes and edges: 5 4
+Enter the edges (NodeA NodeB): 
+1 2
+1 3
+2 4
+3 5
+Enter the starting node for BFS: 1
+BFS Traversal: 1 2 3 4 5
+*/
